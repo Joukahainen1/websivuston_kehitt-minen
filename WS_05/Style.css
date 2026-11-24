@@ -215,7 +215,7 @@ td {
       }
     }
     .responsive-image {
-      max-width: 100%;
+      max-width: 20%;
       height: auto;
     }
     .media-query-box {
