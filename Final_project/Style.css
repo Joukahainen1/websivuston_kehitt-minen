@@ -5,27 +5,39 @@
 }
 
 body {
+    background-image: url("metallica.jpg");;
     font-family: Arial, sans-serif;
     background-color: black;
     color: white;
+      height: 100vh;
+
+    background-image:
+        linear-gradient(
+            rgba(0,0,0,0.5),
+            rgba(0,0,0,0.7)
+        ),
+        url("metallica.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 }
 
 .hero {
     height: 100vh;
-    background-image: linear-gradient(
-        rgba(0,0,0,0.7),
-        rgba(0,0,0,0.7)
-        ),
-        url("metallica.jpg");
     background-size: cover;
     background-position: center;
 }
 
+
 nav {
-    display: flex;
+     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 25px 80px;
+
+    padding: 30px 80px;
+
+    background: transparent;
 }
 
 .logo {
@@ -51,15 +63,20 @@ nav a:hover {
 }
 
 .hero-content {
+    height: 80vh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
     text-align: center;
-    margin-top: 180px;
-    animation: fadeIn 2s ease;
 }
 
 .hero-content h1 {
-    font-size: 6rem;
-    text-transform: uppercase;
-    text-shadow: 0 0 20px red;
+    font-size: 8rem;
+    letter-spacing: 8px;
+    text-shadow: 0 0 20px black;
 }
 
 .hero-content p {
