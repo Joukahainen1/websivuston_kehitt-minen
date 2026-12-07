@@ -1,7 +1,7 @@
 * {
     margin: 0;
     padding: 0;
-    font-family: sans-serif 
+    font-family: sans-serif;
     /*Taustan asettelu */
 }
 .hero {
@@ -31,19 +31,24 @@
     width: 200px;
     cursor: pointer;
 }
-.nav-links ul{
-    margin-left: 50px; 
-    display: inline-block; /* navigointipalkin linkkien asettelu */
+.nav-links { /*linkkien paikkaus */
+    flex: 1;
+    display: flex;
+    justify-content: left;
+    align-items: center;
+
+    margin-left: 30px;
 }
+
 .nav-links ul li{
     list-style:none;
     display: inline-block; /* navigointipalkin linkkien asettelu */
-    padding: 8px 25px;
+    padding: 8px 60px;
 }
 .nav-links ul a{
     text-decoration: none;
     color: rgb(241, 218, 218); /* navigointipalkkien väri */
-    font-size: 18px;
+    font-size: 30px;
 }
 .nav-links ul li {
     list-style: none;
@@ -87,3 +92,37 @@
 
     border-bottom: 1px solid rgba(255,255,255,0.1);
 }
+.band-members { /* Bändin jäsenten asettelu */
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 50px;
+}
+
+.band-members img {
+    width: 300px;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+.band-members {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+
+   
+}
+.band-members img:hover { /* Bändin jäsenten animaatio */
+    transform: scale(1.05);
+}
+.band-members { /*uusi tausta bändin jäsenille */
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 200px 50px;
+
+    background-image: url("metalica,back.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
