@@ -12,6 +12,7 @@
     overflow-x: hidden;
     position: relative;
 }
+
   /*logojen asettelu */
 .nav-bar {
     display: flex;
@@ -84,7 +85,7 @@
     backdrop-filter: blur(10px);
 
     position: fixed;
-    width: 90%;
+    width: 100%;
 
     top: 0;
 
@@ -92,12 +93,12 @@
 
     border-bottom: 1px solid rgba(255,255,255,0.1);
 }
-.band-members { /* Bändin jäsenten asettelu */
+/*.band-members { /* Bändin jäsenten asettelu 
     display: flex;
     justify-content: center;
     gap: 30px;
     padding: 50px;
-}
+} */
 
 .band-members img {
     width: 300px;
@@ -189,6 +190,28 @@
 }
 .slide.prev {
     left: -100%;
+}
+@media(max-width: 768px){
+
+    .nav-bar{
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .nav-links ul li{
+        display:block;
+        padding:15px;
+        text-align:center;
+    }
+
+    .nav-links ul a{
+        font-size:22px;
+    }
+
+    .nav-logo img{
+        width:150px;
+    }
+
 }
 /* Albumit sivu alkaa tästä */
 .gallery-hero {
