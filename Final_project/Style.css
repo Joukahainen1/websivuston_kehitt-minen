@@ -6,7 +6,7 @@
 }
 .hero {
     height: 100vh;
-    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url(metallica.stadium.jpg);
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url(./Images/metallica.stadium.jpg);
     background-position: center;
     background-size: cover;
     overflow-x: hidden;
@@ -120,7 +120,7 @@
     gap: 30px;
     padding: 200px 50px;
 
-    background-image: url("metalica,back.jpg");
+    background-image: url("./Images/metalica\,back.jpg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -189,4 +189,14 @@
 }
 .slide.prev {
     left: -100%;
+}
+/* Albumit sivu alkaa tästä */
+.gallery-hero {
+    min-height: 100vh;
+
+    background-image: url("./Images/gallery.background.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 }
