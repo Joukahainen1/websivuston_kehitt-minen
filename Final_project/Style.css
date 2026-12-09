@@ -452,4 +452,119 @@
 html, body {
     height: auto !important;
     overflow: auto !important;
+}/* TÄSTÄ ALKAA ALBUMIT SIVUN OSUUS */
+.albums-hero {
+    min-height: 100vh;
+    height: auto;
+    overflow: visible;
+
+    background-image:
+    linear-gradient(
+        rgba(0,0,0,0.75),
+        rgba(0,0,0,0.75)
+    ),
+    url("./Images/albums.background.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;   /* tausta pysyy paikallaan scrollatessa */
+}
+
+.albums-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 180px 30px 100px;
+
+    color: white;
+    text-align: center;
+}
+
+.albums-container h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 4rem;
+    margin-bottom: 20px;
+}
+
+.albums-subtitle {
+    font-size: 1.4rem;
+    margin-bottom: 60px;
+}
+
+/* Ruudukko: sarakkeiden määrä mukautuu ruudun leveyteen */
+.albums-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 40px 30px;
+    text-align: left;
+}
+
+.album-card {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    background: rgba(0,0,0,0.5);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.album-card:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 25px rgba(255, 60, 0, 0.45);
+}
+
+.album-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;      /* kaikki kannet neliöitä */
+    object-fit: cover;
+}
+
+/* Tumma peitto, joka tulee hoverilla */
+.album-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(0,0,0,0.65);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.album-card:hover .album-overlay {
+    opacity: 1;
+}
+
+.album-overlay span {
+    padding: 10px 22px;
+    border: 2px solid #ff3c00;
+    border-radius: 30px;
+    color: white;
+    font-weight: bold;
+}
+
+.album-info {
+    padding: 15px 18px 18px;
+}
+
+.album-info h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    color: white;
+    margin-bottom: 6px;
+}
+
+.album-info p {
+    color: #ff3c00;
+    font-weight: bold;
+}
+
+/* Pienet näytöt */
+@media (max-width: 600px) {
+    .albums-container h1 { font-size: 2.6rem; }
+    .albums-grid { grid-template-columns: repeat(2, 1fr); gap: 25px 15px; }
 }
