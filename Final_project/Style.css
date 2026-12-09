@@ -303,4 +303,88 @@
     font-size: 1.8rem;
     LETTER-SPACING: 2px;
     color: #f3f1f0;
+} /* CONTACT SIVUN OSUUS ALKAA TÄSTÄ */
+.contact-hero {
+    min-height: 100vh;
+
+    background-image:
+    linear-gradient(
+        rgba(0,0,0,0.7),
+        rgba(0,0,0,0.7)
+    ),
+    url("./Images/contact.background.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    margin: 0;
+    padding-top: 0;
+}/*LOMAKE */
+.contact-container {
+    max-width: 700px;
+ 
+    margin: 0 auto;
+
+    padding-top: 120px;
+ 
+    text-align: center;
 }
+.contact-container h1 {
+    color: white;
+
+    font-size: 5rem;
+
+    margin-bottom: 40px;
+
+    font-family: 'Cinzel', serif;
+}
+.contact-container input,
+.contact-container textarea {
+
+    width: 100%;
+
+    padding: 15px;
+
+    margin: 15px 0;
+
+    border: none;
+
+    border-radius: 10px;
+
+    font-size: 18px;
+}
+.contact-container textarea {
+    height: 200px;
+}
+.contact-container button {
+
+    background: #ff3c00;
+
+    color: white;
+
+    border: none;
+
+    padding: 15px 40px;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    font-size: 18px;
+}
+.contact-container button:hover {
+    background: white;
+    color: black;
+}
+.contact-container h2 {
+    color: white;
+    margin-top: 40px;
+    font-size: 2rem;
+}
+
+.contact-container p {
+    color: #d3d3d3;
+    font-size: 1.2rem;
+}
+/* TÄSTÄ ALKAA HISTORIA SIVUN OSUUS */
+
