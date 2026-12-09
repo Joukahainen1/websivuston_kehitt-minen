@@ -213,7 +213,7 @@
     }
 
 }
-/* Albumit sivu alkaa tästä */
+/* gallery sivu alkaa tästä */
 .gallery-hero {
     min-height: 100vh;
 
@@ -223,6 +223,7 @@
     background-position: center;
     background-repeat: no-repeat;
 }
+
 .gallery-grid { /* JÄSENTEN KUVIEN ASETTELU */
     display: grid;
 
@@ -230,11 +231,12 @@
 
     gap: 30px;
 
-    padding: 100px;
+    padding: 10px;
 
-    max-width: 1400px;
+    max-width: 1600px;
 
     margin: auto;
+    
 }
 .gallery-grid img {
     width: 100%;
@@ -256,9 +258,49 @@
     gap: 30px;
     padding: 200px 50px;*/
 
-    background-image: url("./Images/gallery.background.2.jpg");
+    background-image: url("./Images/galleryback.3.jpg");
     /*background-size: cover;
     background-position: center;
     background-repeat: no-repeat;*/
     
+}
+.floating-image { /* YLEMMÄN KUVAN JÄSENTEN KUVIEN ASETTELUA */
+    position: absolute;
+   
+    top: 130px;
+    right: 100px;
+    
+    z-index: 20;
+}
+
+.floating-image img {
+    width: 400px;
+
+    border-radius: 20px;
+
+    box-shadow: 0 0 30px rgba(0,0,0,0.6);
+}
+.floating-image img:hover {
+    transform: scale(1.05);
+
+    box-shadow: 0 0 25px #ff3c00;
+} 
+.hero-text { /* BAND MEMBERS TEKSTI */
+    text-align: center;
+    color: white;
+    margin-bottom: 50px;
+}
+
+.hero-text h1 {
+    font-Family: 'Cinzel', serif; /* Fontti BAND MEMBERS */
+    font-size: 5rem;
+    LETTER-SPACING: 5px;
+    color: #0c0401;
+}
+
+.hero-text p {
+    font-family: 'Cinzel', serif; /* Fontti BAND MEMBERS */
+    font-size: 1.8rem;
+    LETTER-SPACING: 2px;
+    color: #f3f1f0;
 }
