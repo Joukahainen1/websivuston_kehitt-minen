@@ -387,4 +387,69 @@
     font-size: 1.2rem;
 }
 /* TÄSTÄ ALKAA HISTORIA SIVUN OSUUS */
+.history-hero {
+    min-height: 100vh;
+    overflow: visible;
 
+    background-image:
+    linear-gradient(
+        rgba(0,0,0,0.75),
+        rgba(0,0,0,0.75)
+    ),
+    
+    url("./Images/history\,background.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.history-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding-top: 180px;
+    padding-bottom: 100px;
+
+    color: white;
+    text-align: center;
+}
+
+.history-container h1 {
+    font-family: 'Cinzel', serif;
+    font-size: 5rem;
+    margin-bottom: 20px;
+}
+
+.history-subtitle {
+    font-size: 1.4rem;
+    margin-bottom: 60px;
+}
+
+.timeline {
+    border-left: 4px solid #ff3c00;
+    padding-left: 40px;
+    text-align: left;
+}
+
+.event {
+    background: rgba(0,0,0,0.5);
+    margin-bottom: 30px;
+    padding: 20px;
+    border-radius: 15px;
+
+    transition: 0.3s;
+}
+
+.event:hover {
+    transform: scale(1.03);
+}
+
+.event h2 {
+    color: #ff3c00;
+    margin-bottom: 10px;
+    font-family: 'Cinzel', serif;
+}
+html, body {
+    height: auto !important;
+    overflow: auto !important;
+}
