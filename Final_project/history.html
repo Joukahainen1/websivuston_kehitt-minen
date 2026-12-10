@@ -4,130 +4,153 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>History</title>
+
+  <!-- Bootstrap pitää olla ennen omaa CSS:ää -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&display=swap" rel="stylesheet">
   <!-- Tässä on linkattu style css-tiedosto -->
   <link rel="stylesheet" href="Style.css">
 </head>
 <body>
-  <!-- Tässä on hero-osio, jossa on navigointipalkki ja logo -->
-  <div class="history-hero">
-    <div class="nav-bar">
-      <div class="nav-logo">
-        <a href="index.html">
-          <img src="./Images/metallica.logo.webp" alt="Stylized three-dimensional METALLICA lettering in pale stone-like letters, with sharp extensions at both ends, isolated against a transparent background. The angular design has a dramatic heavy-metal tone.">
-        </a>
-      </div>
-      <!-- Tässä on navigointilinkit -->
-      <nav class="nav-links">
-        <ul>
-          <li><a href="albums.html">Albums</a></li>
-          <li><a href="history.html">History</a></li>
-          <li><a href="gallery.html">Gallery</a></li>
-          <li><a href="contact.html">Contact</a></li>
+
+  <!-- NAVIGOINTI (sama kuin etusivulla) -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top metallica-nav">
+    <div class="container-fluid px-4">
+
+      <a class="navbar-brand" href="index.html">
+        <img src="./Images/metallica.logo.webp" class="nav-logo-img" alt="Metallica logo">
+      </a>
+
+      <button class="navbar-toggler" type="button"
+              data-bs-toggle="collapse" data-bs-target="#mainNav"
+              aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-lg-5 gap-lg-5">
+          <li class="nav-item"><a class="nav-link" href="albums.html">Albums</a></li>
+          <li class="nav-item"><a class="nav-link active" href="history.html">History</a></li>
+          <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
         </ul>
-      </nav>
+      </div>
+
     </div>
+  </nav>
+
+  <!-- HISTORY -->
+  <div class="history-hero">
     <div class="history-container">
 
-            <h1>METALLICA'S HISTORY</h1>
-            <p class="history-subtitle">
-                From Garage Days to Global Fame
-            </p>
+      <h1>METALLICA'S HISTORY</h1>
+      <p class="history-subtitle">
+        From Garage Days to Global Fame
+      </p>
 
-            <div class="timeline">
+      <div class="timeline">
 
-                <div class="event">
-                    <h2>1981</h2>
-                    <p>
-                        Metallica was formed in Los Angeles by James Hetfield and Lars Ulrich, The bands lead singer and guitarist and drummer. The band quickly gained a following in the underground metal scene. They started performing in small clubs and released their first demo tape, "No Life 'Til Leather," what helped them gain attention from record labels and fans alike. The band's early sound was characterized by fast tempos, aggressive guitar riffs, and Hetfield's distinctive vocals.
-                    </p>
-                </div>
-
-                <div class="event">
-                    <h2>1983</h2>
-                    <p>
-                        The band released their debut album, Kill 'Em All. With Dave Mustaine on lead guitar and Cliff Burton on bass, the album helped define the thrash metal genre. and became a cult classic among metal fans. The album's raw energy and aggressive sound set the stage for Metallica's future success.
-                    </p>
-                </div>
-
-                <div class="event">
-                    <h2>1984</h2>
-                    <p>
-                        Next year they released their new album called, Ride The Lightning  and it helped define the thrash metal genre. By this time, Kirk Hammett had replaced Dave Mustaine on lead guitar. Ride the Lightning featured more complex song structures and showcased the band's musical growth. It received critical acclaim and solidified Metallica's position in the metal scene.
-                    </p>
-                </div>
-
-                <div class="event">
-                    <h2>1986</h2>
-                    <p>
-                        Two years later they released their biggest ablbum, Master of Puppets became one of the most influential metal albums of all time. Same year, bassist Cliff Burton tragically died in a bus accident while on tour in Sweden. Jason Newsted joined the band as the new bassist. Sadly, the band had to continue without their beloved bassist, but they persevered and continued to make music that resonated with fans worldwide.
-                    </p>
-                </div>
-
-                <div class="event">
-                    <h2>1991</h2>
-                    <p>
-                        Metallica released The Black Album, bringing worldwide success. The album featured hits like "Enter Sandman" and "Nothing Else Matters," and it marked a shift towards a more mainstream sound. Its still their biggest selling album to this day. The album's success catapulted Metallica to global fame, and they became one of the most recognizable and influential metal bands in the world.
-                    </p>
-                </div>
-                 
-                <div class ="event">
-                    <h2>1996 and 1997</h2>
-                    <p>
-                        Metallica released Load and Reload, which showcased a more experimental and diverse sound. The albums received mixed reviews but still achieved commercial success. Both albums were supported by extensive tours, solidifying Metallica's status as one of the biggest rock bands in the world.
-                    </p>
-                </div>
-                <div class="event">
-                    <h2>2003</h2>
-                    <p>
-                        The band released St. Anger, which received mixed reviews. The album's raw production and aggressive sound divided fans and critics alike. This was also hard time for the band as bassist Jason Newsted left the band and was replaced by Robert Trujillo.
-                    </p>
-                </div>
-                <div class="event">
-                    <h2>2008</h2>
-                    <p>
-                        Death Magnetic marked the band's return to a heavier sound. After a period of experimentation, the album received positive reviews and was seen as a return to form for Metallica. It was also nominated for a Grammy Award for Best Rock Album.
-                    </p>
-                </div>
-
-                <div class="event">
-                    <h2>2023</h2>
-                    <p>
-                        72 Seasons was released and supported with a global tour. The album received positive reviews and debuted at number one on the Billboard 200 chart. The tour featured a mix of classic hits and new material, showcasing the band's enduring popularity and influence in the rock and metal genres.
-                    </p>
-                </div>
-
-            </div>
-
-        </div>
-  </div>
-<footer class="footer"> <!-- FOOTER -->
-
-    <div class="footer-content">
-
-        <div class="footer-section">
-            <h3>Contact</h3>
-            <p>Email: contact@metallicafanpage.com</p>
-            <p>Location: Finland</p>
+        <div class="event">
+          <h2>1981</h2>
+          <p>
+            Metallica was formed in Los Angeles by James Hetfield and Lars Ulrich, The bands lead singer and guitarist and drummer. The band quickly gained a following in the underground metal scene. They started performing in small clubs and released their first demo tape, "No Life 'Til Leather," what helped them gain attention from record labels and fans alike. The band's early sound was characterized by fast tempos, aggressive guitar riffs, and Hetfield's distinctive vocals.
+          </p>
         </div>
 
-        <h2>Follow Metallica</h2>
-
-<p>
-    <a href="https://www.instagram.com/metallica/" target="_blank">Instagram</a> |
-    <a href="https://www.youtube.com/@Metallica" target="_blank">YouTube</a> |
-    <a href="https://open.spotify.com/artist/2ye2Wgw4gimLv2eAKyk1NB" target="_blank">Spotify</a>
-</p>
-        <div class="footer-section">
-            <h3>Copyright Notice</h3>
-            <p>
-                This website was created for educational purposes only.
-                Images and trademarks belong to their respective owners.
-                No copyright infringement is intended.
-            </p>
+        <div class="event">
+          <h2>1983</h2>
+          <p>
+            The band released their debut album, Kill 'Em All. With Dave Mustaine on lead guitar and Cliff Burton on bass, the album helped define the thrash metal genre. and became a cult classic among metal fans. The album's raw energy and aggressive sound set the stage for Metallica's future success.
+          </p>
         </div>
 
+        <div class="event">
+          <h2>1984</h2>
+          <p>
+            Next year they released their new album called, Ride The Lightning  and it helped define the thrash metal genre. By this time, Kirk Hammett had replaced Dave Mustaine on lead guitar. Ride the Lightning featured more complex song structures and showcased the band's musical growth. It received critical acclaim and solidified Metallica's position in the metal scene.
+          </p>
+        </div>
+
+        <div class="event">
+          <h2>1986</h2>
+          <p>
+            Two years later they released their biggest ablbum, Master of Puppets became one of the most influential metal albums of all time. Same year, bassist Cliff Burton tragically died in a bus accident while on tour in Sweden. Jason Newsted joined the band as the new bassist. Sadly, the band had to continue without their beloved bassist, but they persevered and continued to make music that resonated with fans worldwide.
+          </p>
+        </div>
+
+        <div class="event">
+          <h2>1991</h2>
+          <p>
+            Metallica released The Black Album, bringing worldwide success. The album featured hits like "Enter Sandman" and "Nothing Else Matters," and it marked a shift towards a more mainstream sound. Its still their biggest selling album to this day. The album's success catapulted Metallica to global fame, and they became one of the most recognizable and influential metal bands in the world.
+          </p>
+        </div>
+
+        <div class="event">
+          <h2>1996 and 1997</h2>
+          <p>
+            Metallica released Load and Reload, which showcased a more experimental and diverse sound. The albums received mixed reviews but still achieved commercial success. Both albums were supported by extensive tours, solidifying Metallica's status as one of the biggest rock bands in the world.
+          </p>
+        </div>
+
+        <div class="event">
+          <h2>2003</h2>
+          <p>
+            The band released St. Anger, which received mixed reviews. The album's raw production and aggressive sound divided fans and critics alike. This was also hard time for the band as bassist Jason Newsted left the band and was replaced by Robert Trujillo.
+          </p>
+        </div>
+
+        <div class="event">
+          <h2>2008</h2>
+          <p>
+            Death Magnetic marked the band's return to a heavier sound. After a period of experimentation, the album received positive reviews and was seen as a return to form for Metallica. It was also nominated for a Grammy Award for Best Rock Album.
+          </p>
+        </div>
+
+        <div class="event">
+          <h2>2023</h2>
+          <p>
+            72 Seasons was released and supported with a global tour. The album received positive reviews and debuted at number one on the Billboard 200 chart. The tour featured a mix of classic hits and new material, showcasing the band's enduring popularity and influence in the rock and metal genres.
+          </p>
+        </div>
+
+      </div>
     </div>
+  </div>
 
-</footer>
+  <!-- FOOTER (sama kuin etusivulla) -->
+  <footer class="footer py-5">
+    <div class="container">
+      <div class="row gy-4 text-center text-md-start">
+
+        <div class="col-md-4">
+          <h3>Contact</h3>
+          <p>Email: contact@metallicafanpage.com</p>
+          <p>Location: Finland</p>
+        </div>
+
+        <div class="col-md-4">
+          <h3>Follow Metallica</h3>
+          <p>
+            <a href="https://www.instagram.com/metallica/" target="_blank" rel="noopener">Instagram</a> |
+            <a href="https://www.youtube.com/@Metallica" target="_blank" rel="noopener">YouTube</a> |
+            <a href="https://open.spotify.com/artist/2ye2Wgw4gimLv2eAKyk1NB" target="_blank" rel="noopener">Spotify</a>
+          </p>
+        </div>
+
+        <div class="col-md-4">
+          <h3>Copyright Notice</h3>
+          <p>
+            This website was created for educational purposes only.
+            Images and trademarks belong to their respective owners.
+            No copyright infringement is intended.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrapin JavaScript: tarvitaan hampurilaisvalikkoon -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
