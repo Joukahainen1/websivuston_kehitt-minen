@@ -681,3 +681,53 @@ html, body {
         margin-bottom: 20px;
     }
 }
+@media (max-width: 992px) {
+
+    .gallery-hero {
+        position: relative !important;
+        height: auto !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+        padding: 110px 15px 20px;       /* tilaa navigaation alle */
+    }
+
+    /* Leijuvat kuvat muuttuvat tavalliseksi ruudukoksi */
+    .floating-image {
+        position: static !important;
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        width: 100% !important;
+        height: auto !important;
+    }
+
+    .floating-image img {
+        position: static !important;
+        width: 100% !important;
+        height: auto !important;
+        max-width: 100%;
+        margin: 0 !important;
+        transform: none !important;
+        animation: none !important;
+        border-radius: 12px;
+        display: block;
+    }
+}
+
+/* Kuvagalleria kaikilla näytöillä */
+.gallery-grid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    padding: 20px;
+    height: auto !important;
+}
+
+.gallery-grid img {
+    position: static !important;
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    border-radius: 12px;
+    display: block;
+}
