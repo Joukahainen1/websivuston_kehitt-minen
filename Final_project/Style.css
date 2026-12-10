@@ -571,3 +571,38 @@ html, body {
 .album-overlay span {
     display: none;
 }
+.footer { /* FOOTER OSUUS */
+    background: rgba(0,0,0,0.9);
+
+    color: white;
+
+    padding: 40px 20px;
+
+    border-top: 2px solid #ff3c00;
+}
+.footer-content {
+    display: flex;
+
+    justify-content: space-around;
+
+    flex-wrap: wrap;
+
+    gap: 30px;
+
+    max-width: 1200px;
+
+    margin: auto;
+}
+.footer-section {
+    max-width: 300px;
+}
+.footer-section h3 {
+    color: #ff3c00;
+
+    margin-bottom: 15px;
+
+    font-family: 'Cinzel', serif;
+}
+.footer-section p {
+    line-height: 1.6;
+}
