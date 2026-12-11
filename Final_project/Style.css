@@ -1,70 +1,107 @@
-*{
+/* ==========================================================================
+   METALLICA FAN PAGE - Style.css
+   Sivut: etusivu (index), Albums, History, Gallery, Contact
+   Tekniikat: HTML, CSS (Flexbox, Grid, media query), Bootstrap 5
+   HUOM: CSS luetaan ylhäältä alas. Jos kaksi sääntöä koskee samaa asiaa,
+   tiedostossa myöhemmin oleva voittaa. Siksi uudet säännöt on lisätty loppuun.
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. YLEISET ASETUKSET (koskevat koko sivua)
+   ========================================================================== */
+
+/* box-sizing: border-box -> padding ja reunus lasketaan mukaan elementin
+   leveyteen, joten elementit eivät veny ruudun ulkopuolelle */
+* {
     box-sizing: border-box;
 }
 
+/* Estää sivun vaakasuuntaisen vierityksen (esim. ulos menevät kuvat) */
 html,
-body{
+body {
     overflow-x: hidden;
 }
+
+/* Nollataan selaimen oletusmarginaalit ja asetetaan koko sivulle fontti */
 * {
     margin: 0;
     padding: 0;
     font-family: sans-serif;
     /*Taustan asettelu */
 }
+
+
+/* ==========================================================================
+   2. ETUSIVUN HERO-OSIO (iso kuva sivun yläosassa)
+   ========================================================================== */
+
 .hero {
-    height: 100vh;
+    height: 100vh;                  /* 100vh = koko näytön korkeus */
+    /* Kuvan päälle tumma kerros (gradient), jotta teksti erottuu paremmin */
     background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url(./Images/metallica.stadium.jpg);
-    background-position: center;
-    background-size: cover;
+    background-position: center;    /* kuva keskitetään */
+    background-size: cover;         /* kuva täyttää koko alueen */
     overflow-x: hidden;
     position: relative;
 }
 
-  /*logojen asettelu */
+
+/* ==========================================================================
+   3. VANHA NAVIGAATIO (.nav-bar)
+   HUOM: sivuilla on nykyisin Bootstrapin navbar (kohta 13), joten nämä
+   säännöt eivät enää vaikuta sivujen navigaatioon. Ne on jätetty talteen.
+   ========================================================================== */
+
+/*logojen asettelu */
 .nav-bar {
-    display: flex;
+    display: flex;                  /* Flexbox: asettaa logon ja linkit vierekkäin */
     justify-content: center;
     padding: 20px 80px;
 }
 
-    .nav-logo img {
+.nav-logo img {
     width: 220px;
-    transition: 0.3s;
+    transition: 0.3s;               /* animaatio kestää 0,3 sekuntia */
 }
 
-.nav-logo img:hover {  /*logojen animaatio */
-    transform: scale(1.15);
+.nav-logo img:hover {               /*logojen animaatio */
+    transform: scale(1.15);         /* logo suurenee hoverilla 15 % */
 }
+
 .nav-logo img {
     width: 200px;
-    cursor: pointer;
+    cursor: pointer;                /* hiiren osoitin muuttuu käsiksi */
 }
-.nav-links { /*linkkien paikkaus */
-    flex: 1;
+
+.nav-links {                        /*linkkien paikkaus */
+    flex: 1;                        /* vie jäljelle jäävän tilan */
     display: flex;
     justify-content: left;
-    align-items: center;
+    align-items: center;            /* keskittää pystysuunnassa */
 
     margin-left: 30px;
 }
 
-.nav-links ul li{
-    list-style:none;
-    display: inline-block; /* navigointipalkin linkkien asettelu */
+.nav-links ul li {
+    list-style: none;               /* poistaa listan pallukat */
+    display: inline-block;          /* navigointipalkin linkkien asettelu vierekkäin */
     padding: 8px 60px;
 }
-.nav-links ul a{
-    text-decoration: none;
-    color: rgb(241, 218, 218); /* navigointipalkkien väri */
+
+.nav-links ul a {
+    text-decoration: none;          /* poistaa linkin alleviivauksen */
+    color: rgb(241, 218, 218);      /* navigointipalkkien väri */
     font-size: 30px;
 }
+
 .nav-links ul li {
     list-style: none;
-    position: relative;
+    position: relative;             /* tarvitaan, jotta ::after-viiva voidaan sijoittaa linkin alle */
 }
 
-.nav-links ul li::after { /*animaatio viiva*/
+/* Animaatioviiva linkin alle: leveys 0 -> 100 % hoverilla */
+.nav-links ul li::after {           /*animaatio viiva*/
     content: '';
     width: 0%;
     height: 3px;
@@ -78,29 +115,36 @@ body{
 .nav-links ul li:hover::after {
     width: 100%;
 }
-.nav-links a { /* FONTTI */
+
+.nav-links a {                      /* FONTTI */
     font-family: Impact, Haettenschweiler, sans-serif;
 }
-.nav-bar { /* NAVIGAATIO PALKKI */
+
+.nav-bar {                          /* NAVIGAATIO PALKKI */
     display: flex;
-    justify-content: space-between;
+    justify-content: space-between; /* logo vasemmalle, linkit oikealle */
     align-items: center;
 
     padding: 20px 80px;
 
-    background: rgba(0, 0, 0, 0.6);
+    background: rgba(0, 0, 0, 0.6); /* puoliläpinäkyvä musta tausta */
 
-    backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);    /* sumentaa palkin takana olevan kuvan */
 
-    position: fixed;
+    position: fixed;                /* palkki pysyy ylhäällä vierittäessä */
     width: 100%;
 
     top: 0;
 
-    z-index: 1000;
+    z-index: 1000;                  /* palkki on kaiken muun päällä */
 
     border-bottom: 1px solid rgba(255,255,255,0.1);
 }
+
+
+/* ==========================================================================
+   4. BAND MEMBERS -OSIO (etusivu)
+   ========================================================================== */
 
 /*.band-members { /* Bändin jäsenten asettelu 
     display: flex;
@@ -111,47 +155,58 @@ body{
 
 .band-members img {
     width: 300px;
-    border-radius: 15px;
+    border-radius: 15px;            /* pyöristetyt kulmat */
     transition: 0.3s;
 }
+
 .band-members {
     display: flex;
     justify-content: center;
-    gap: 30px;
+    gap: 30px;                      /* väli kuvien välillä */
 
-   
+
 }
-.band-members img:hover { /* Bändin jäsenten animaatio */
-    transform: scale(1.05);
+
+.band-members img:hover {           /* Bändin jäsenten animaatio */
+    transform: scale(1.05);         /* kuva suurenee hoverilla 5 % */
 }
-.band-members { /*uusi tausta bändin jäsenille */
+
+.band-members {                     /*uusi tausta bändin jäsenille */
     display: flex;
     justify-content: center;
     gap: 30px;
-    padding: 200px 50px;
+    padding: 200px 50px;            /* ylä- ja alatila 200px, sivuilla 50px */
 
     background-image: url("./Images/metalica\,back.jpg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    
+
 }
-.hero{
-    position: relative; /* Asetetaan hero-sektion position relativeksi, jotta nuolien absoluuttinen sijoittelu toimii oikein */
+
+
+/* ==========================================================================
+   5. HERO: KUVAKARUSELLI JA NUOLIPAINIKKEET (script.js ohjaa)
+   ========================================================================== */
+
+.hero {
+    position: relative;             /* Asetetaan hero-sektion position relativeksi, jotta nuolien absoluuttinen sijoittelu toimii oikein */
 }
-.hero{
+
+.hero {
     transition: 0.5s ease;
 }
-.arrow{
-    position: absolute; /* Asetetaan nuoli absoluuttisesti hero-sektion sisällä ja animaation */
+
+.arrow {
+    position: absolute;             /* Asetetaan nuoli absoluuttisesti hero-sektion sisällä ja animaation */
     top: 50%;
-    transform: translateY(-50%);
+    transform: translateY(-50%);    /* keskittää nuolen pystysuunnassa */
 
     width: 60px;
     height: 60px;
 
     border: none;
-    border-radius: 50%;
+    border-radius: 50%;             /* 50 % = pyöreä painike */
 
     background: rgba(0,0,0,0.5);
     color: white;
@@ -164,67 +219,85 @@ body{
 }
 
 .arrow {
-    backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);    /* lasimainen sumennusefekti */
     background: rgba(255,255,255,0.1);
     border: 1px solid rgba(255,255,255,0.2);
 }
 
-.left{
-    left: 30px;
+.left {
+    left: 30px;                     /* vasen nuoli */
 }
 
-.right{
-    right: 30px;
+.right {
+    right: 30px;                    /* oikea nuoli */
 }
+
 .hero {
     position: relative;
     height: 100vh;
-    overflow: hidden;
+    overflow: hidden;               /* piilottaa kuvat, jotka ovat ruudun ulkopuolella */
 }
 
+/* Jokainen kuva on absoluuttisesti sijoitettu päällekkäin.
+   Kuvat odottavat oikealla (left: 100 %) ja liukuvat sisään */
 .slide {
     position: absolute;
 
     width: 100%;
     height: 100%;
 
-    object-fit: cover;
+    object-fit: cover;              /* kuva täyttää alueen vääristymättä */
 
     left: 100%;
 
-    transition: 0.8s ease;
+    transition: 0.8s ease;          /* pehmeä liukuminen */
 }
-.slide.active {
-    left: 0;
-}
-.slide.prev {
-    left: -100%;
-}
-@media(max-width: 768px){
 
-    .nav-bar{
-        flex-direction: column;
+.slide.active {
+    left: 0;                        /* aktiivinen kuva näkyy ruudussa */
+}
+
+.slide.prev {
+    left: -100%;                    /* edellinen kuva liukuu vasemmalle ulos */
+}
+
+
+/* ==========================================================================
+   6. VANHAN NAVIGAATION RESPONSIIVISUUS
+   ========================================================================== */
+
+/* Media query: säännöt koskevat vain alle 768 px leveitä näyttöjä (puhelimet) */
+@media(max-width: 768px) {
+
+    .nav-bar {
+        flex-direction: column;     /* logo ja linkit allekkain */
         padding: 20px;
     }
 
-    .nav-links ul li{
-        display:block;
-        padding:15px;
-        text-align:center;
+    .nav-links ul li {
+        display: block;             /* linkit omille riveilleen */
+        padding: 15px;
+        text-align: center;
     }
 
-    .nav-links ul a{
-        font-size:22px;
+    .nav-links ul a {
+        font-size: 22px;
     }
 
-    .nav-logo img{
-        width:150px;
+    .nav-logo img {
+        width: 150px;
     }
 
 }
+
+
+/* ==========================================================================
+   7. GALLERY-SIVU
+   ========================================================================== */
 /* gallery sivu alkaa tästä */
+
 .gallery-hero {
-    min-height: 100vh;
+    min-height: 100vh;              /* vähintään näytön korkuinen */
 
     background-image: url("./Images/gallery.background.jpg");
 
@@ -233,6 +306,8 @@ body{
     background-repeat: no-repeat;
 }
 
+/* CSS Grid: sarakkeiden määrä mukautuu ruudun leveyteen.
+   auto-fit + minmax(260px, 1fr) = jokainen kuva on vähintään 260px leveä */
 .gallery-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -242,7 +317,7 @@ body{
 
 .gallery-grid img {
     width: 100%;
-    height: auto;
+    height: auto;                   /* säilyttää kuvan mittasuhteet */
     border-radius: 12px;
     display: block;
 }
@@ -250,9 +325,10 @@ body{
 .gallery-grid img:hover {
     transform: scale(1.05);
 
-    box-shadow: 0 0 25px #ff3c00;
+    box-shadow: 0 0 25px #ff3c00;   /* oranssi hehku hoverilla */
 }
-.gallery-grid { /*uusi tausta bändin jäsenille */
+
+.gallery-grid {                     /*uusi tausta bändin jäsenille */
     /*display: flex;
     justify-content: center;
     gap: 30px;
@@ -262,15 +338,17 @@ body{
     /*background-size: cover;
     background-position: center;
     background-repeat: no-repeat;*/
-    
+
 }
-.floating-image { /* YLEMMÄN KUVAN JÄSENTEN KUVIEN ASETTELUA */
+
+/* Leijuvat kuvat gallerian yläosassa: sijoitettu absoluuttisesti oikealle ylös */
+.floating-image {                   /* YLEMMÄN KUVAN JÄSENTEN KUVIEN ASETTELUA */
     position: absolute;
-   
+
     top: 130px;
     right: 100px;
-    
-    z-index: 20;
+
+    z-index: 20;                    /* kuvat ovat muun sisällön päällä */
 }
 
 .floating-image img {
@@ -278,20 +356,28 @@ body{
 
     border-radius: 20px;
 
-    box-shadow: 0 0 30px rgba(0,0,0,0.6);
+    box-shadow: 0 0 30px rgba(0,0,0,0.6);   /* varjo kuvan ympärille */
 }
+
 .floating-image img:hover {
     transform: scale(1.05);
 
     box-shadow: 0 0 25px #ff3c00;
-} 
+}
+
+
+/* ==========================================================================
+   8. BAND MEMBERS -OTSIKKO (.hero-text)
+   ========================================================================== */
+
 .hero-text {
     text-align: center;
     padding: 0 15px;
 }
 
 .hero-text h1 {
-    font-family: 'Cinzel', serif;
+    font-family: 'Cinzel', serif;   /* Google Fonts -fontti */
+    /* clamp(pienin, mukautuva, suurin): fontti skaalautuu ruudun mukaan */
     font-size: clamp(2rem, 9vw, 5rem);  /* pienenee puhelimella, suurin 5rem */
     overflow-wrap: break-word;           /* pitkä sana ei karkaa ruudun ulkopuolelle */
     margin: 0 0 15px;
@@ -304,10 +390,17 @@ body{
     margin: 0;
     text-shadow: 0 2px 8px rgba(231, 231, 231, 0.8);
 }
+
+
+/* ==========================================================================
+   9. CONTACT-SIVU
+   ========================================================================== */
 /* CONTACT SIVUN OSUUS ALKAA TÄSTÄ */
+
 .contact-hero {
     min-height: 100vh;
 
+    /* Tumma kerros kuvan päälle, jotta lomake erottuu */
     background-image:
     linear-gradient(
         rgba(0,0,0,0.7),
@@ -320,16 +413,19 @@ body{
     background-repeat: no-repeat;
     margin: 0;
     padding-top: 0;
-}/*LOMAKE */
-.contact-container {
-    max-width: 700px;
- 
-    margin: 0 auto;
+}
 
-    padding-top: 120px;
- 
+/*LOMAKE */
+.contact-container {
+    max-width: 700px;               /* lomake ei ole leveämpi kuin 700px */
+
+    margin: 0 auto;                 /* auto vasemmalla ja oikealla = keskitys */
+
+    padding-top: 120px;             /* tilaa kiinteän navigaation alla */
+
     text-align: center;
 }
+
 .contact-container h1 {
     color: white;
 
@@ -339,6 +435,8 @@ body{
 
     font-family: 'Cinzel', serif;
 }
+
+/* Tekstikentät ja viestialue saavat saman ulkoasun */
 .contact-container input,
 .contact-container textarea {
 
@@ -354,12 +452,14 @@ body{
 
     font-size: 18px;
 }
+
 .contact-container textarea {
-    height: 200px;
+    height: 200px;                  /* viestikenttä on korkeampi */
 }
+
 .contact-container button {
 
-    background: #ff3c00;
+    background: #ff3c00;           /* oranssi lähetyspainike */
 
     color: white;
 
@@ -373,10 +473,12 @@ body{
 
     font-size: 18px;
 }
+
 .contact-container button:hover {
-    background: white;
+    background: white;              /* väri vaihtuu hoverilla */
     color: black;
 }
+
 .contact-container h2 {
     color: white;
     margin-top: 40px;
@@ -387,17 +489,23 @@ body{
     color: #d3d3d3;
     font-size: 1.2rem;
 }
+
+
+/* ==========================================================================
+   10. HISTORY-SIVU
+   ========================================================================== */
 /* TÄSTÄ ALKAA HISTORIA SIVUN OSUUS */
+
 .history-hero {
     min-height: 100vh;
-    overflow: visible;
+    overflow: visible;              /* sisältö ei leikkaudu, joten sivua voi vierittää */
 
     background-image:
     linear-gradient(
         rgba(0,0,0,0.75),
         rgba(0,0,0,0.75)
     ),
-    
+
     url("./Images/history\,background.jpg");
 
     background-size: cover;
@@ -407,8 +515,8 @@ body{
 
 .history-container {
     max-width: 900px;
-    margin: 0 auto;
-    padding-top: 180px;
+    margin: 0 auto;                 /* keskitys */
+    padding-top: 180px;             /* tilaa kiinteän navigaation alla */
     padding-bottom: 100px;
 
     color: white;
@@ -426,12 +534,14 @@ body{
     margin-bottom: 60px;
 }
 
+/* Aikajana: oranssi pystyviiva vasemmalla */
 .timeline {
     border-left: 4px solid #ff3c00;
     padding-left: 40px;
     text-align: left;
 }
 
+/* Yksi tapahtuma (vuosi + teksti) */
 .event {
     background: rgba(0,0,0,0.5);
     margin-bottom: 30px;
@@ -450,10 +560,20 @@ body{
     margin-bottom: 10px;
     font-family: 'Cinzel', serif;
 }
+
+/* VIERITYKSEN KORJAUS: varmistaa, ettei mikään estä sivun vierittämistä.
+   !important ohittaa kaikki muut vastaavat säännöt */
 html, body {
     height: auto !important;
     overflow: auto !important;
-}/* TÄSTÄ ALKAA ALBUMIT SIVUN OSUUS */
+}
+
+
+/* ==========================================================================
+   11. ALBUMS-SIVU
+   ========================================================================== */
+/* TÄSTÄ ALKAA ALBUMIT SIVUN OSUUS */
+
 .albums-hero {
     min-height: 100vh;
     height: auto;
@@ -474,7 +594,7 @@ html, body {
 .albums-container {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 180px 30px 100px;
+    padding: 180px 30px 100px;      /* ylä, sivut, ala */
 
     color: white;
     text-align: center;
@@ -495,14 +615,15 @@ html, body {
 .albums-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 40px 30px;
+    gap: 40px 30px;                 /* rivien väli 40px, sarakkeiden väli 30px */
     text-align: left;
 }
 
+/* Albumikortti */
 .album-card {
-    position: relative;
+    position: relative;             /* overlay sijoitetaan kortin sisälle */
     border-radius: 12px;
-    overflow: hidden;
+    overflow: hidden;               /* pyöristys leikkaa myös kuvan kulmat */
     background: rgba(0,0,0,0.5);
     transition: transform 0.3s, box-shadow 0.3s;
 }
@@ -515,7 +636,7 @@ html, body {
 .album-card img {
     display: block;
     width: 100%;
-    aspect-ratio: 1 / 1;      /* kaikki kannet neliöitä */
+    aspect-ratio: 1 / 1;            /* kaikki kannet neliöitä */
     object-fit: cover;
 }
 
@@ -532,12 +653,12 @@ html, body {
     justify-content: center;
 
     background: rgba(0,0,0,0.65);
-    opacity: 0;
+    opacity: 0;                     /* oletuksena näkymätön */
     transition: opacity 0.3s;
 }
 
 .album-card:hover .album-overlay {
-    opacity: 1;
+    opacity: 1;                     /* hoverilla näkyviin */
 }
 
 .album-overlay span {
@@ -564,29 +685,39 @@ html, body {
     font-weight: bold;
 }
 
-/* Pienet näytöt */
+/* Pienet näytöt: kaksi saraketta ja pienempi otsikko */
 @media (max-width: 600px) {
     .albums-container h1 { font-size: 2.6rem; }
     .albums-grid { grid-template-columns: repeat(2, 1fr); gap: 25px 15px; }
 }
+
+/* Piilottaa "View details" -tekstin, koska se ei vielä tee mitään */
 .album-overlay span {
     display: none;
 }
-.footer { /* FOOTER OSUUS */
+
+
+/* ==========================================================================
+   12. FOOTER (sivun alaosa, sama kaikilla sivuilla)
+   Rakenne tehdään HTML:ssä Bootstrapin ruudukolla (row, col-md-4)
+   ========================================================================== */
+
+.footer {                           /* FOOTER OSUUS */
     background: rgba(0,0,0,0.9);
 
     color: white;
 
     padding: 40px 20px;
 
-    border-top: 2px solid #ff3c00;
+    border-top: 2px solid #ff3c00;  /* oranssi viiva footerin yläreunassa */
 }
+
 .footer-content {
     display: flex;
 
     justify-content: space-around;
 
-    flex-wrap: wrap;
+    flex-wrap: wrap;                /* sarakkeet rivittyvät kapealla näytöllä */
 
     gap: 30px;
 
@@ -594,9 +725,11 @@ html, body {
 
     margin: auto;
 }
+
 .footer-section {
     max-width: 300px;
 }
+
 .footer-section h3 {
     color: #ff3c00;
 
@@ -604,17 +737,26 @@ html, body {
 
     font-family: 'Cinzel', serif;
 }
+
 .footer-section p {
-    line-height: 1.6;
+    line-height: 1.6;               /* rivien väli luettavuutta varten */
 }
-.metallica-nav { /* bootstrap*/
+
+
+/* ==========================================================================
+   13. BOOTSTRAP-NAVIGAATIO (.metallica-nav)
+   Bootstrapin .navbar tekee rakenteen ja hampurilaisvalikon,
+   nämä ovat omat muokkaukseni ulkoasuun.
+   ========================================================================== */
+
+.metallica-nav {                    /* bootstrap*/
     background: rgba(0, 0, 0, 0.6);
     backdrop-filter: blur(6px);
 }
 
 .nav-logo-img {
     height: 80px;
-    width: auto;
+    width: auto;                    /* säilyttää logon mittasuhteet */
 }
 
 .metallica-nav .nav-link {
@@ -624,18 +766,26 @@ html, body {
     /* lisää tähän sama font-family kuin vanhassa .nav-links a -säännössä */
 }
 
+/* Hoverilla ja aktiivisella sivulla linkki on oranssi */
 .metallica-nav .nav-link:hover,
 .metallica-nav .nav-link.active {
     color: #ff3c00;
 }
 
-/* Puhelimessa avautuva valikko saa tumman taustan */
+/* Puhelimessa avautuva valikko saa tumman taustan
+   (991.98px = Bootstrapin lg-rajapyykki, jonka alla valikko kutistuu) */
 @media (max-width: 991.98px) {
     .metallica-nav .navbar-collapse {
         background: rgba(0, 0, 0, 0.9);
         padding: 10px 0;
     }
 }
+
+
+/* ==========================================================================
+   14. HISTORY-SIVUN RESPONSIIVISUUS
+   ========================================================================== */
+
 .history-container {
     width: 100%;                 /* sisältö ei jää reunoihin kiinni */
     padding-left: 20px;
@@ -681,6 +831,13 @@ html, body {
         margin-bottom: 20px;
     }
 }
+
+
+/* ==========================================================================
+   15. GALLERY-SIVUN RESPONSIIVISUUS
+   ========================================================================== */
+
+/* Tabletit ja puhelimet (alle 992 px) */
 @media (max-width: 992px) {
 
     .gallery-hero {
@@ -691,11 +848,12 @@ html, body {
         padding: 110px 15px 20px;       /* tilaa navigaation alle */
     }
 
-    /* Leijuvat kuvat muuttuvat tavalliseksi ruudukoksi */
+    /* Leijuvat kuvat muuttuvat tavalliseksi ruudukoksi,
+       jotta ne eivät mene päällekkäin */
     .floating-image {
-        position: static !important;
+        position: static !important;    /* ei enää absoluuttista sijoittelua */
         display: grid !important;
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, 1fr);  /* kaksi saraketta */
         gap: 12px;
         width: 100% !important;
         height: auto !important;
